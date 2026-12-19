@@ -8,22 +8,22 @@ library(patchwork)
 library(sandwich)
 library(survival)
 
-onset_from    <- as.Date("2021-01-01")
-onset_to      <- as.Date("2025-12-31")
-dev_years     <- 2021:2024
-test_years    <- 2025
-min_class_n   <- 100
+onset_from <- as.Date("2021-01-01")
+onset_to <- as.Date("2025-12-31")
+dev_years <- 2021:2024
+test_years <- 2025
+min_class_n <- 100
 min_company_n <- 150
 
-col_main  <- "#4477AA"
+col_main <- "#4477AA"
 col_light <- "#A8C4DE"
-col_alt   <- "#228833"
-col_warm  <- "#EE6677"
+col_alt <- "#228833"
+col_warm <- "#EE6677"
 col_title <- "#333333"
-col_text  <- "#333333"
-col_ref   <- "#999999"
-col_grid  <- "#D9D9D9"
-col_bg    <- "#FFFFFF"
+col_text <- "#333333"
+col_ref <- "#999999"
+col_grid <- "#D9D9D9"
+col_bg <- "#FFFFFF"
 pal6      <- c("#4477AA", "#EE6677", "#228833", "#CCBB44", "#66CCEE", "#AA3377")
 pal_years <- colorRampPalette(c("#A8C4DE", "#1F3F66"))(5)
 
@@ -57,13 +57,13 @@ d0 <- raw %>%
 
 data_cutoff <- max(c(d0$start_date, d0$end_date), na.rm = TRUE)
 n_screen <- c(onset_2021_2025 = nrow(d0),
-              missing_end     = sum(is.na(d0$end_date)),
-              negative        = sum(d0$duration_days < 0, na.rm = TRUE),
-              zero_day        = sum(d0$duration_days == 0, na.rm = TRUE),
-              companies       = n_distinct(d0$company),
-              atc_classes     = n_distinct(na.omit(d0$atc)),
-              atc_missing     = sum(is.na(d0$atc)),
-              reason_missing  = sum(is.na(d0$reason)),
+              missing_end = sum(is.na(d0$end_date)),
+              negative = sum(d0$duration_days < 0, na.rm = TRUE),
+              zero_day = sum(d0$duration_days == 0, na.rm = TRUE),
+              companies = n_distinct(d0$company),
+              atc_classes = n_distinct(na.omit(d0$atc)),
+              atc_missing = sum(is.na(d0$atc)),
+              reason_missing = sum(is.na(d0$reason)),
               exact_duplicates = sum(duplicated(d0[, c("brand", "company", "ingredient",
                                                        "atc", "start", "end", "reason")])))
 
@@ -72,12 +72,12 @@ d <- d0 %>%
   mutate(
     log_dur = log1p(duration_days),
     reason_grp = case_when(
-      str_detect(reason, "manufacture")          ~ "Manufacturing disruption",
-      str_detect(reason, "Demand")               ~ "Demand increase",
-      str_detect(reason, "shipping")             ~ "Shipping delay",
-      str_detect(reason, "good manufacturing")   ~ "GMP compliance",
+      str_detect(reason, "manufacture") ~ "Manufacturing disruption",
+      str_detect(reason, "Demand") ~ "Demand increase",
+      str_detect(reason, "shipping") ~ "Shipping delay",
+      str_detect(reason, "good manufacturing") ~ "GMP compliance",
       str_detect(reason, "ingredient|component") ~ "Ingredient shortage",
-      TRUE                                       ~ "Other"),
+      TRUE ~ "Other"),
     reason_grp = relevel(factor(reason_grp), ref = "Manufacturing disruption"),
     atc_class = case_when(
       is.na(atc) ~ "ATC missing",
@@ -199,9 +199,9 @@ test <- filter(d, onset_year %in% test_years)
 
 # Year dummies cannot be used for an unseen year, so validation models omit year.
 val_models <- list("Baseline (development mean)" = log_dur ~ 1,
-                   "Class only"                  = log_dur ~ atc_class,
-                   "Reason + company"            = log_dur ~ reason_grp + company_grp,
-                   "Class + reason + company"    = log_dur ~ atc_class + reason_grp + company_grp)
+                   "Class only" = log_dur ~ atc_class,
+                   "Reason + company" = log_dur ~ reason_grp + company_grp,
+                   "Class + reason + company"= log_dur ~ atc_class + reason_grp + company_grp)
 val_cols <- setNames(c(col_ref, col_warm, col_alt, col_main), names(val_models))
 
 val <- lapply(names(val_models), function(k) {
