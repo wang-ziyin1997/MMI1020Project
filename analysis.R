@@ -112,7 +112,7 @@ write_csv(desc_tab %>% arrange(variable, desc(reports)), "tableD1_descriptive.cs
 #            colour = col_title, size = 3.5) +
 #   scale_x_log10(breaks = c(1, 8, 31, 91, 366, 1001), labels = c("0", "1 wk", "1 mo", "3 mo", "1 yr", "~3 yr")) +
 #   labs(title = "", x = "Shortage duration", y = "Reports")
-# Duration years
+
 # ggplot(d, aes(x = duration_days + 1, y = fct_reorder(.data[['year_f']], duration_days, median))) +
 #   geom_boxplot(fill = col_grid, colour = col_alt, outlier.shape = NA, width = .6) +
 #   stat_summary(fun = median, geom = "point", colour = col_main, size = 2) +
